@@ -81,4 +81,8 @@ def create_case():
         return jsonify({'error': str(e)}), 500
 
 if __name__ == '__main__':
-    app.run(debug=False)
+    # Render define a porta automaticamente. Precisamos pegar essa porta.
+    port = int(os.environ.get("PORT", 5000))
+    
+    # Isso diz para o Flask aceitar conexões de fora (0.0.0.0) e não apenas internamente
+    app.run(host='0.0.0.0', port=port)
