@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VetShare - Casos Clínicos</title>
+    
+    <!-- Link para o CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <!-- Cursor Brilhante Global (Efeito Profissional) -->
+    <div class="cursor-glow" id="cursorGlow"></div>
+    
+    <!-- Container dos Vagalumes (Ambiente Vivo) -->
+    <div class="firefly-container" id="fireflies"></div>
+
+    <header>
+        <!-- Adicionando a classe para animação de pulso -->
+        <h1><span class="logo-icon">🐾</span> VetShare</h1>
+        <p>Plataforma de Estudos Veterinários</p>
+    </header>
+
+    <main class="container">
+        
+        <!-- Formulário -->
+        <section class="card">
+            <h2><span style="font-size: 1.5em;">➕</span> Novo Caso Clínico</h2>
+            <form id="caseForm">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="author">Profissional / Estudante</label>
+                        <input type="text" id="author" class="form-control" required placeholder="Seu nome">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="success">Status do Tratamento</label>
+                        <select id="success" class="form-control">
+                            <option value="Pendente">⏳ Pendente</option>
+                            <option value="Sucesso">✅ Sucesso</option>
+                            <option value="Insucesso">❌ Insucesso</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label for="species">Espécie</label>
+                        <input type="text" id="species" class="form-control" required placeholder="Ex: Cão, Gato...">
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label for="symptoms">Sintomas</label>
+                        <textarea id="symptoms" class="form-control" rows="2" required placeholder="Descreva os sinais clínicos observados..."></textarea>
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label for="diagnosis">Diagnóstico</label>
+                        <textarea id="diagnosis" class="form-control" rows="2" required placeholder="Qual a suspeita ou confirmação?"></textarea>
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label for="treatment">Tratamento</label>
+                        <textarea id="treatment" class="form-control" rows="2" required placeholder="Medicamentos e procedimentos"></textarea>
+                    </div>
+                </div>
+
+                <button type="submit" id="btnSubmit" class="btn">Publicar Caso</button>
+            </form>
+        </section>
+
+        <!-- Lista de Casos -->
+        <section>
+            <div id="casesList" class="case-list"></div>
+        </section>
+
+    </main>
+
+    <!-- Link para o JavaScript -->
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
